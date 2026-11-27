@@ -632,19 +632,6 @@ static inline void kbase_lockdep_assert_not_held(struct rt_mutex *lock)
 #endif
 }
 
-#if KERNEL_VERSION(6, 3, 0) > LINUX_VERSION_CODE
-static inline size_t list_count_nodes(struct list_head *head)
-{
-	struct list_head *pos;
-	size_t count = 0;
-
-	list_for_each(pos, head)
-		count++;
-
-	return count;
-}
-#endif
-
 #if (KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE)
 #include <linux/minmax.h>
 #else
